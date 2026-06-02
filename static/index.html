@@ -5,29 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gestionar de sarcini</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f6f9; }
+    .nav-link-custom { color: rgba(255,255,255,.85); cursor: pointer; text-decoration: none; }
+    .nav-link-custom:hover { color: #fff; }
+    .about-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 2.6rem; font-weight: 700; margin: 0 auto;
+    }
+    .about-card { max-width: 720px; margin: 0 auto; }
+    footer { color: #6c757d; font-size: .85rem; }
+  </style>
 </head>
 <body>
 
 <nav class="navbar navbar-dark bg-primary">
   <div class="container">
-    <span class="navbar-brand fw-bold">Gestionar de sarcini</span>
-    <div id="info-utilizator" class="d-none align-items-center gap-3">
-      <span id="email-utilizator" class="text-white small"></span>
-      <span id="contor-sarcini" class="text-white small"></span>
-      <button class="btn btn-outline-light btn-sm" onclick="deconecteaza()">Deconectare</button>
+    <span class="navbar-brand fw-bold" onclick="arataSarcini()" style="cursor:pointer;">
+      <i class="bi bi-check2-square"></i> Gestionar de sarcini
+    </span>
+    <div class="d-flex align-items-center gap-3">
+      <span class="nav-link-custom" onclick="arataDespre()"><i class="bi bi-person-circle"></i> Despre mine</span>
+      <div id="info-utilizator" class="d-none align-items-center gap-3">
+        <span id="email-utilizator" class="text-white small"></span>
+        <span id="contor-sarcini" class="text-white small"></span>
+        <button class="btn btn-outline-light btn-sm" onclick="deconecteaza()">Deconectare</button>
+      </div>
     </div>
   </div>
 </nav>
 
 <div class="container mt-4">
 
-  <!-- Sectiunea de autentificare -->
   <div id="sectiune-auth">
     <div class="row justify-content-center">
       <div class="col-md-5">
 
-        <!-- Formular inregistrare -->
-        <div id="form-inregistrare" class="card">
+        <div id="form-inregistrare" class="card shadow-sm">
           <div class="card-body">
             <h5 class="card-title">Înregistrare</h5>
             <div id="eroare-inregistrare" class="alert alert-danger d-none"></div>
@@ -47,8 +64,7 @@
           </div>
         </div>
 
-        <!-- Formular autentificare -->
-        <div id="form-autentificare" class="card d-none">
+        <div id="form-autentificare" class="card shadow-sm d-none">
           <div class="card-body">
             <h5 class="card-title">Autentificare</h5>
             <div id="eroare-autentificare" class="alert alert-danger d-none"></div>
@@ -71,11 +87,8 @@
     </div>
   </div>
 
-  <!-- Sectiunea de sarcini -->
   <div id="sectiune-sarcini" class="d-none">
-
-    <!-- Formular adaugare sarcina -->
-    <div class="card mb-4">
+    <div class="card mb-4 shadow-sm">
       <div class="card-body">
         <h5 class="card-title">Adaugă o sarcină</h5>
         <div class="mb-3">
@@ -84,11 +97,10 @@
         <div class="mb-3">
           <textarea id="sarcina-descriere" class="form-control" placeholder="Descriere (opțional)" rows="2"></textarea>
         </div>
-        <button class="btn btn-success" onclick="adaugaSarcina()">Adaugă</button>
+        <button class="btn btn-success" onclick="adaugaSarcina()"><i class="bi bi-plus-lg"></i> Adaugă</button>
       </div>
     </div>
 
-    <!-- Filtru nefinalizate -->
     <div class="form-check mb-3">
       <input class="form-check-input" type="checkbox" id="doar-nefinalizate" onchange="incarcaSarcini()">
       <label class="form-check-label" for="doar-nefinalizate">
@@ -96,39 +108,84 @@
       </label>
     </div>
 
-    <!-- Cautare -->
     <div class="mb-3">
       <input type="text" id="cautare" class="form-control" placeholder="Caută după titlu..." oninput="filtreazaLocal()">
     </div>
 
     <h5>Sarcinile mele</h5>
     <div id="lista-sarcini"></div>
-
   </div>
+
+  <div id="sectiune-despre" class="d-none">
+    <div class="card shadow-sm about-card">
+      <div class="card-body p-4 text-center">
+        <div class="about-avatar mb-3">CS</div>
+        <h3 class="mb-1">Ciupitu Ștefan</h3>
+        <p class="text-muted mb-3">Student — FIESC, Calculatoare (SC), Anul I</p>
+        <p class="text-muted small mb-4">Universitatea „Ștefan cel Mare" din Suceava</p>
+        <hr>
+        <div class="text-start mt-4">
+          <h6 class="text-primary"><i class="bi bi-person-lines-fill"></i> Despre mine</h6>
+          <p class="text-secondary">
+            Sunt student în anul I la Calculatoare și descopăr cu plăcere lumea programării.
+            Această aplicație de gestionare a sarcinilor este unul dintre primele mele proiecte
+            web complete — de la backend cu FastAPI și bază de date, până la interfața vizuală
+            și publicarea online. Îmi place să înțeleg cum funcționează lucrurile din spate
+            și să construiesc aplicații pe care le pot folosi cu adevărat.
+          </p>
+          <h6 class="text-primary mt-4"><i class="bi bi-controller"></i> Hobby-uri</h6>
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <span class="badge bg-primary">Programare</span>
+            <span class="badge bg-primary">Gaming</span>
+            <span class="badge bg-primary">Tehnologie</span>
+            <span class="badge bg-primary">Fotbal</span>
+            <span class="badge bg-primary">Muzică</span>
+          </div>
+          <h6 class="text-primary mt-4"><i class="bi bi-link-45deg"></i> Contact</h6>
+          <p class="mb-1">
+            <i class="bi bi-github"></i>
+            <a href="https://github.com/CiupituStefan" target="_blank">github.com/CiupituStefan</a>
+          </p>
+        </div>
+        <button class="btn btn-outline-primary mt-4" onclick="arataSarcini()">
+          <i class="bi bi-arrow-left"></i> Înapoi la aplicație
+        </button>
+      </div>
+    </div>
+  </div>
+
 </div>
+
+<footer class="text-center py-4 mt-4">
+  © 2026 Gestionar de sarcini — Ciupitu Ștefan
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
   const API = "";
   let toateSarcinile = [];
 
-  // -------- Token --------
-  function salveazaToken(token) {
-    localStorage.setItem("token", token);
-  }
-  function obtineToken() {
-    return localStorage.getItem("token");
-  }
-  function deconecteaza() {
-    localStorage.removeItem("token");
-    actualizeazaUI();
+  function salveazaToken(token) { localStorage.setItem("token", token); }
+  function obtineToken() { return localStorage.getItem("token"); }
+  function deconecteaza() { localStorage.removeItem("token"); actualizeazaUI(); }
+
+  function ascundeToateSectiunile() {
+    document.getElementById("sectiune-auth").classList.add("d-none");
+    document.getElementById("sectiune-sarcini").classList.add("d-none");
+    document.getElementById("sectiune-despre").classList.add("d-none");
   }
 
-  // -------- UI --------
+  function arataDespre() {
+    ascundeToateSectiunile();
+    document.getElementById("sectiune-despre").classList.remove("d-none");
+  }
+
+  function arataSarcini() { actualizeazaUI(); }
+
   function actualizeazaUI() {
     const token = obtineToken();
+    ascundeToateSectiunile();
     if (token) {
-      document.getElementById("sectiune-auth").classList.add("d-none");
       document.getElementById("sectiune-sarcini").classList.remove("d-none");
       document.getElementById("info-utilizator").classList.remove("d-none");
       document.getElementById("info-utilizator").classList.add("d-flex");
@@ -139,7 +196,6 @@
       incarcaSarcini();
     } else {
       document.getElementById("sectiune-auth").classList.remove("d-none");
-      document.getElementById("sectiune-sarcini").classList.add("d-none");
       document.getElementById("info-utilizator").classList.add("d-none");
       document.getElementById("info-utilizator").classList.remove("d-flex");
     }
@@ -150,7 +206,6 @@
     document.getElementById("form-autentificare").classList.toggle("d-none");
   }
 
-  // -------- Autentificare --------
   async function inregistreaza() {
     ascundeEroare("eroare-inregistrare");
     ascundeEroare("succes-inregistrare");
@@ -164,10 +219,10 @@
       });
       if (!raspuns.ok) {
         const eroare = await raspuns.json();
-        afiseazaEroare("eroare-inregistrare", eroare.detail || "Eroare la înregistrare.");
+        afiseazaEroare("eroare-inregistrare", eroare.detail || "Eroare la inregistrare.");
         return;
       }
-      afiseazaSucces("succes-inregistrare", "Cont creat! Te poți autentifica.");
+      afiseazaSucces("succes-inregistrare", "Cont creat! Te poti autentifica.");
       setTimeout(comutaFormular, 1500);
     } catch {
       afiseazaEroare("eroare-inregistrare", "Nu se poate contacta serverul.");
@@ -182,12 +237,9 @@
     dateFormular.append("username", email);
     dateFormular.append("password", parola);
     try {
-      const raspuns = await fetch(`${API}/autentificare`, {
-        method: "POST",
-        body: dateFormular
-      });
+      const raspuns = await fetch(`${API}/autentificare`, { method: "POST", body: dateFormular });
       if (!raspuns.ok) {
-        afiseazaEroare("eroare-autentificare", "Email sau parolă incorectă.");
+        afiseazaEroare("eroare-autentificare", "Email sau parola incorecta.");
         return;
       }
       const date = await raspuns.json();
@@ -198,15 +250,12 @@
     }
   }
 
-  // -------- Sarcini --------
   async function incarcaSarcini() {
     const token = obtineToken();
     const doarNefinalizate = document.getElementById("doar-nefinalizate").checked;
     const url = doarNefinalizate ? `${API}/sarcini?doar_nefinalizate=true` : `${API}/sarcini`;
     try {
-      const raspuns = await fetch(url, {
-        headers: { "Authorization": `Bearer ${token}` }
-      });
+      const raspuns = await fetch(url, { headers: { "Authorization": `Bearer ${token}` } });
       if (raspuns.status === 401) { deconecteaza(); return; }
       if (!raspuns.ok) return;
       toateSarcinile = await raspuns.json();
@@ -219,32 +268,27 @@
 
   function filtreazaLocal() {
     const termen = document.getElementById("cautare").value.toLowerCase();
-    const filtrate = toateSarcinile.filter(s =>
-      s.titlu.toLowerCase().includes(termen)
-    );
+    const filtrate = toateSarcinile.filter(s => s.titlu.toLowerCase().includes(termen));
     randeazaSarcini(filtrate);
   }
 
   function randeazaSarcini(sarcini) {
-    // Actualizeaza contorul din navbar
     const total = toateSarcinile.length;
     const finalizate = toateSarcinile.filter(s => s.finalizata).length;
-    document.getElementById("contor-sarcini").textContent =
-      `${total} sarcini / ${finalizate} finalizate`;
-
+    document.getElementById("contor-sarcini").textContent = `${total} sarcini / ${finalizate} finalizate`;
     const container = document.getElementById("lista-sarcini");
     if (sarcini.length === 0) {
-      container.innerHTML = `<p class="text-muted">Nicio sarcină adăugată.</p>`;
+      container.innerHTML = `<p class="text-muted">Nicio sarcina adaugata.</p>`;
       return;
     }
     container.innerHTML = sarcini.map(s => `
-      <div class="card mb-2" id="card-${s.id}">
+      <div class="card mb-2 shadow-sm" id="card-${s.id}">
         <div class="card-body d-flex justify-content-between align-items-start">
           <div>
             <h6 class="mb-1">
               ${escapeHtml(s.titlu)}
               <span class="badge ${s.finalizata ? 'bg-success' : 'bg-secondary'}">
-                ${s.finalizata ? 'Finalizată' : 'În progres'}
+                ${s.finalizata ? 'Finalizata' : 'In progres'}
               </span>
             </h6>
             <p class="text-muted small mb-0">${escapeHtml(s.descriere || '')}</p>
@@ -252,14 +296,14 @@
           <div class="d-flex gap-2 ms-3 flex-shrink-0">
             <button class="btn btn-sm btn-outline-primary"
               onclick="editeazaSarcina(${s.id}, '${escapeHtml(s.titlu)}', '${escapeHtml(s.descriere || '')}')">
-              Editează
+              Editeaza
             </button>
             <button class="btn btn-sm btn-outline-success"
               onclick="finalizeazaSarcina(${s.id})" ${s.finalizata ? 'disabled' : ''}>
-              Finalizează
+              Finalizeaza
             </button>
             <button class="btn btn-sm btn-outline-danger" onclick="stergeSarcina(${s.id})">
-              Șterge
+              Sterge
             </button>
           </div>
         </div>
@@ -274,23 +318,15 @@
     try {
       const raspuns = await fetch(`${API}/sarcini`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          titlu,
-          descriere: document.getElementById("sarcina-descriere").value
-        })
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ titlu, descriere: document.getElementById("sarcina-descriere").value })
       });
       if (raspuns.ok) {
         document.getElementById("sarcina-titlu").value = "";
         document.getElementById("sarcina-descriere").value = "";
         incarcaSarcini();
       }
-    } catch {
-      alert("Nu se poate contacta serverul.");
-    }
+    } catch { alert("Nu se poate contacta serverul."); }
   }
 
   function editeazaSarcina(id, titluCurent, descriereCurenta) {
@@ -305,8 +341,8 @@
           <textarea id="edit-descriere-${id}" class="form-control" rows="2">${escapeHtml(descriereCurenta)}</textarea>
         </div>
         <div class="d-flex gap-2">
-          <button class="btn btn-sm btn-primary" onclick="salveazaEditare(${id})">Salvează</button>
-          <button class="btn btn-sm btn-secondary" onclick="incarcaSarcini()">Anulează</button>
+          <button class="btn btn-sm btn-primary" onclick="salveazaEditare(${id})">Salveaza</button>
+          <button class="btn btn-sm btn-secondary" onclick="incarcaSarcini()">Anuleaza</button>
         </div>
       </div>
     `;
@@ -320,16 +356,11 @@
     try {
       const raspuns = await fetch(`${API}/sarcini/${id}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
         body: JSON.stringify({ titlu, descriere })
       });
       if (raspuns.ok) incarcaSarcini();
-    } catch {
-      alert("Nu se poate contacta serverul.");
-    }
+    } catch { alert("Nu se poate contacta serverul."); }
   }
 
   async function finalizeazaSarcina(id) {
@@ -340,13 +371,11 @@
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (raspuns.ok) incarcaSarcini();
-    } catch {
-      alert("Nu se poate contacta serverul.");
-    }
+    } catch { alert("Nu se poate contacta serverul."); }
   }
 
   async function stergeSarcina(id) {
-    if (!window.confirm("Ești sigur că vrei să ștergi această sarcină?")) return;
+    if (!window.confirm("Esti sigur ca vrei sa stergi aceasta sarcina?")) return;
     const token = obtineToken();
     try {
       const raspuns = await fetch(`${API}/sarcini/${id}`, {
@@ -354,21 +383,16 @@
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (raspuns.ok) incarcaSarcini();
-    } catch {
-      alert("Nu se poate contacta serverul.");
-    }
+    } catch { alert("Nu se poate contacta serverul."); }
   }
 
-  // -------- Utilitare --------
   function afiseazaEroare(elementId, mesaj) {
     const el = document.getElementById(elementId);
-    el.textContent = mesaj;
-    el.classList.remove("d-none");
+    el.textContent = mesaj; el.classList.remove("d-none");
   }
   function afiseazaSucces(elementId, mesaj) {
     const el = document.getElementById(elementId);
-    el.textContent = mesaj;
-    el.classList.remove("d-none");
+    el.textContent = mesaj; el.classList.remove("d-none");
   }
   function ascundeEroare(elementId) {
     document.getElementById(elementId).classList.add("d-none");
@@ -379,7 +403,6 @@
     return div.innerHTML;
   }
 
-  // -------- Initializare --------
   document.addEventListener("DOMContentLoaded", actualizeazaUI);
 </script>
 </body>
